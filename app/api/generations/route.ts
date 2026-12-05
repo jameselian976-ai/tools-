@@ -47,7 +47,9 @@ export async function POST(request: NextRequest) {
     };
     if (mode === "image" && imageUrl) input.image_url = imageUrl;
 
-    const queued = await fal.queue.submit(modelId, { input });
+    // The model endpoint accepts different input shapes for text-to-video and image-to-video.
+    // The runtime payload is validated above; this assertion bridges the SDK's model-specific union.
+    const queued = await fal.queue.submit(modelId, { input: input as never });
     return NextResponse.json({ requestId: queued.request_id, modelId, status: "IN_QUEUE" });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unable to submit generation request.";
