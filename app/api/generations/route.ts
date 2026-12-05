@@ -14,7 +14,10 @@ const schema = z.object({
 
 export async function POST(request: NextRequest) {
   if (!process.env.FAL_KEY) {
-    return NextResponse.json({ error: "FAL_KEY is not configured. Add your fal.ai key to the server environment to enable generation." }, { status: 503 });
+    return NextResponse.json(
+      { error: "FAL_KEY is not configured. Add your fal.ai key to the server environment to enable generation." },
+      { status: 503 }
+    );
   }
 
   const parsed = schema.safeParse(await request.json().catch(() => null));
@@ -27,16 +30,19 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Image-to-video requires a publicly accessible image URL." }, { status: 400 });
   }
 
-  fal.config({ credentials: process.env.FAL_KEY });
   const modelId = mode === "image"
     ? "bytedance/seedance-2.5/us/image-to-video"
     : "bytedance/seedance-2.5/us/text-to-video";
 
   try {
+    fal.config({ credentials: process.env.FAL_KEY });
     const input: Record<string, unknown> = {
       prompt,
-      aspect_ratio: aspectRatio,
-      duration: Number(duration)
+      resolution: "720p",
+      duration,
+      aspect_ratio: mode === "image" ? "auto" : aspectRatio,
+      generate_audio: true,
+      output_format: "mp4"
     };
     if (mode === "image" && imageUrl) input.image_url = imageUrl;
 
