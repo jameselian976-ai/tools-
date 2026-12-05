@@ -103,7 +103,7 @@ export default function Home() {
 
             <div className="two-fields">
               <div><label className="field-label" htmlFor="ratio">Aspect ratio</label><select id="ratio" value={aspectRatio} onChange={e => setAspectRatio(e.target.value)}><option value="16:9">Landscape · 16:9</option><option value="9:16">Portrait · 9:16</option><option value="1:1">Square · 1:1</option></select></div>
-              <div><label className="field-label" htmlFor="duration">Duration</label><select id="duration" value={duration} onChange={e => setDuration(e.target.value)}><option value="5">5 seconds</option><option value="10">10 seconds</option></select></div>
+              <div><label className="field-label" htmlFor="duration">Duration</label><select id="duration" value={duration} onChange={e => setDuration(e.target.value)}><option value="4">4 seconds</option><option value="5">5 seconds</option><option value="6">6 seconds</option><option value="8">8 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="auto">Auto</option></select></div>
             </div>
 
             <button className="generate" onClick={generate} disabled={busy}>{busy ? <><LoaderCircle size={15} className="spin" style={{display:"inline",verticalAlign:"middle",marginRight:8}}/>Generating…</> : <><Sparkles size={15} style={{display:"inline",verticalAlign:"middle",marginRight:8}}/>Generate video</>}</button>
