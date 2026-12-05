@@ -4,12 +4,13 @@ import { z } from "zod";
 
 export const runtime = "nodejs";
 
+const durations = ["auto", ...Array.from({ length: 27 }, (_, index) => String(index + 4))] as [string, ...string[]];
 const schema = z.object({
   mode: z.enum(["text", "image"]),
   prompt: z.string().trim().min(3).max(2500),
   imageUrl: z.string().url().optional(),
   aspectRatio: z.enum(["16:9", "9:16", "1:1"]).default("16:9"),
-  duration: z.enum(["5", "10"]).default("5")
+  duration: z.enum(durations).default("5")
 });
 
 export async function POST(request: NextRequest) {
